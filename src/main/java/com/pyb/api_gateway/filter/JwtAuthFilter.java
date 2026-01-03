@@ -26,7 +26,6 @@ public class JwtAuthFilter implements GlobalFilter, Ordered {
 
         String path = exchange.getRequest().getURI().getPath();
 
-        // endpointy publiczne
         if (path.startsWith("/auth")) {
             return chain.filter(exchange);
         }
