@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: user-service
+          uri: http://localhost:8081
+          predicates:
+            - Path=/users/**
+          filters:
+            - StripPrefix=1
+
+        - id: order-service
+          uri: http://localhost:8082
+          predicates:
+            - Path=/orders/**
+          filters:
+            - StripPrefix=1
+
+jwt:
+  secret: x9T7pK2LQeM1ZV8yA3bR5W0Nn4CJDHfYF8Kq6UoS2EpmZLtXa
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, metrics, httptrace, loggers
+  endpoint:
+    health:
+      show-details: always
